@@ -6,7 +6,7 @@ Source of my personal website: **https://me.mhamrak.top**
 
 - One HTML file with inline CSS and JavaScript. No frameworks, no build step, no third-party requests.
 - Slovak and English, light and dark theme, works without JavaScript except for the switches.
-- The server rack in the background is a plain SVG and respects reduced-motion settings.
+- The server rack and the small moving icons are plain SVG and CSS, and respect reduced-motion settings.
 - Served by Nginx from my own server with a strict Content Security Policy.
 
 | File | |
