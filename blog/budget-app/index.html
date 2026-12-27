@@ -88,6 +88,7 @@ pre{overflow:auto;padding:1rem 1.2rem;border:1px solid var(--line);border-radius
 <p>Sporenie sa pripočítava k cieľom a appka odhadne, kedy ich pri rovnakom tempe dosiahnem. Záložka Rok ukáže mesiace vedľa seba.</p>
 <figure><img src="year.webp" alt="Graf príjmov, výdavkov a sporenia od augusta do decembra" width="1700" height="1239" loading=lazy><figcaption>Vývoj po mesiacoch a súčty za rok.</figcaption></figure>
 <h2>Ako je to spravené</h2>
+<p>Appku som vytvoril s pomocou <a href="https://claude.com/product/claude-code">Claude Code</a>, nástroja s umelou inteligenciou od firmy Anthropic. Ja som určoval, čo má vedieť, ako má vyzerať a čo treba zmeniť, kód písal Claude.</p>
 <ul><li>Server je malý program v Node.js bez ďalších knižníc a celá appka je jeden HTML súbor. Beží v Dockeri na mojom serveri.</li><li>Údaje sú v jednom súbore JSON. Pri každej zmene ostáva uložená aj predošlá verzia, takže sa dá vrátiť späť.</li><li>Prihlásenie je cez passkey, teda tvárou alebo odtlačkom prsta.</li><li>Appka sa dá pridať na plochu telefónu a funguje aj bez internetu.</li><li>Zmeny z dvoch zariadení sa navzájom potichu neprepíšu. Každé uloženie nesie číslo verzie, a ak medzitým uložilo údaje iné zariadenie, server zmenu odmietne a appka načíta novšie.</li></ul>
 <h2>Čo som vynechal</h2>
 <p>Automatické prepojenie s bankou. Bankové rozhrania sú určené hlavne pre licencované firmy, takže sumy zadávam ručne.</p>
@@ -106,6 +107,7 @@ pre{overflow:auto;padding:1rem 1.2rem;border:1px solid var(--line);border-radius
 <p>Savings are added to goals, and the app estimates when I will reach them at the same pace. The year tab shows the months side by side.</p>
 <figure><img src="year.webp" alt="Chart of income, spending and savings from August to December" width="1700" height="1239" loading=lazy><figcaption>Month by month, with totals for the year.</figcaption></figure>
 <h2>How it is built</h2>
+<p>I made the app with the help of <a href="https://claude.com/product/claude-code">Claude Code</a>, an AI tool from Anthropic. I decided what it should do, how it should look and what to change, and Claude wrote the code.</p>
 <ul><li>The server is a small Node.js program with no extra libraries, and the whole app is one HTML file. It runs in Docker on my own server.</li><li>The data is one JSON file. Every change also keeps the previous version, so I can go back.</li><li>Login uses a passkey, which means a face or a fingerprint.</li><li>The app can be added to the home screen of a phone and works without internet too.</li><li>Changes from two devices never overwrite each other silently. Every save carries a version number, and if another device saved in the meantime, the server refuses the change and the app loads the newer data.</li></ul>
 <h2>What I left out</h2>
 <p>An automatic link to the bank. Bank interfaces are meant mostly for licensed companies, so I enter the amounts by hand.</p>

@@ -35,6 +35,8 @@ Sporenie sa pripočítava k cieľom a appka odhadne, kedy ich pri rovnakom tempe
 
 ## Ako je to spravené
 
+Appku som vytvoril s pomocou [Claude Code](https://claude.com/product/claude-code), nástroja s umelou inteligenciou od firmy Anthropic. Ja som určoval, čo má vedieť, ako má vyzerať a čo treba zmeniť, kód písal Claude.
+
 - Server je malý program v Node.js bez ďalších knižníc a celá appka je jeden HTML súbor. Beží v Dockeri na mojom serveri.
 - Údaje sú v jednom súbore JSON. Pri každej zmene ostáva uložená aj predošlá verzia, takže sa dá vrátiť späť.
 - Prihlásenie je cez passkey, teda tvárou alebo odtlačkom prsta.
@@ -73,6 +75,8 @@ Savings are added to goals, and the app estimates when I will reach them at the 
 ![Chart of income, spending and savings from August to December](year.webp "Month by month, with totals for the year.")
 
 ## How it is built
+
+I made the app with the help of [Claude Code](https://claude.com/product/claude-code), an AI tool from Anthropic. I decided what it should do, how it should look and what to change, and Claude wrote the code.
 
 - The server is a small Node.js program with no extra libraries, and the whole app is one HTML file. It runs in Docker on my own server.
 - The data is one JSON file. Every change also keeps the previous version, so I can go back.
