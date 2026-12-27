@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ako funguje môj rozpočet | How my budget app works</title>
+<meta name="description" content="Appka, ktorá mi každý mesiac odpovie na jednu otázku: koľko mi ostane, keď zaplatím všetko, čo treba.">
+<link rel="canonical" href="https://me.mhamrak.top/blog/budget-app/">
+<meta property="og:title" content="Ako funguje môj rozpočet">
+<meta property="og:description" content="Appka, ktorá mi každý mesiac odpovie na jednu otázku: koľko mi ostane, keď zaplatím všetko, čo treba.">
+<meta property="og:url" content="https://me.mhamrak.top/blog/budget-app/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://me.mhamrak.top/blog/budget-app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141617">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Michal Hamrák – blog" href="/blog/feed.xml">
+<script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch(e){}</script>
+<style>
+:root{--bg:#141617;--text:#f2f3f3;--soft:#a9aeb1;--line:#2d3133;--sun:#ffc928;--accent:#ffc928;color-scheme:dark}
+:root[data-theme=light]{--bg:#fbfbfa;--text:#17191a;--soft:#555b5f;--line:#dcdfe0;--accent:#7d5800;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[lang=sk] [lang=en],html[lang=en] [lang=sk]{display:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--soft)}a:hover{text-decoration-color:var(--sun)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+h1,h2,p,figure{margin:0}
+.wrap{max-width:68rem;margin:0 auto;padding-inline:clamp(1.25rem,4vw,2rem)}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+.bar nav{display:flex;gap:1.4rem}
+.bar nav a{padding:.6rem 0;font-size:.9688rem;color:var(--soft);text-decoration:none}.bar nav a:hover{color:var(--text)}
+.tools{display:flex;gap:.5rem}
+button{font:600 .875rem/1 inherit;font-family:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:.5rem;width:2.75rem;height:2.75rem;padding:0;cursor:pointer;display:grid;place-items:center}
+button:hover{border-color:var(--sun)}button svg{width:1rem;height:1rem}
+main{padding-block:clamp(2.5rem,7vw,4.5rem) 4rem}
+h1{max-width:20ch;font-size:clamp(2.25rem,6vw,3.75rem);line-height:1.05;letter-spacing:-.035em;font-weight:750}
+.date{color:var(--soft)}
+h1+.date{margin-top:1.25rem}
+.sum{margin-top:1.25rem;max-width:46ch;font-size:1.25rem;line-height:1.5}
+.tech{margin-top:.4rem;color:var(--accent);font-size:.9375rem;font-weight:550}
+.text{margin-top:2.5rem}
+.text>*+*{margin-top:1.15rem}
+.text p,.text ul,.text pre{max-width:66ch}
+.text h2{margin-top:3rem;font-size:1.625rem;line-height:1.2;letter-spacing:-.025em;font-weight:700}
+.text ul{padding-left:1.2rem}.text li+li{margin-top:.5rem}.text li::marker{color:var(--accent)}
+.text figure,.text .pics{margin-block:2rem}
+.text .pics figure{margin:0}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.5rem;max-width:44rem}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.75rem}
+.tall{max-width:24rem}
+figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft)}
+code,pre{font:500 .9em/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{overflow:auto;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:.5rem}
+.posts{list-style:none;margin:2.5rem 0 0;padding:0}
+.posts li{display:grid;grid-template-columns:18rem 1fr;gap:1rem 2.5rem;padding-block:2rem;border-top:1px solid var(--line)}
+.posts img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem}
+.posts h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em}.posts h2 a{text-decoration:none}.posts h2 a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
+.posts p+p{margin-top:.5rem}
+.next{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.75rem 2rem}
+@media (max-width:46rem){.posts li{grid-template-columns:1fr}}
+@media print{header,.next{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <nav aria-label="Menu"><a href="/"><span lang="sk">O mne</span><span lang="en">About me</span></a><a href="/blog/">Blog</a></nav>
+  <div class="tools"><button type="button" id="lang" aria-label="Switch to English">EN</button><button type="button" id="theme" aria-label="Svetlý alebo tmavý režim / Light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<article>
+<h1><span lang="sk">Ako funguje môj rozpočet</span><span lang="en">How my budget app works</span></h1>
+<p class="date"><time datetime="2026-12-27"><span lang="sk">27. decembra 2026</span><span lang="en">27 December 2026</span></time></p>
+<p class="sum"><span lang="sk">Appka, ktorá mi každý mesiac odpovie na jednu otázku: koľko mi ostane, keď zaplatím všetko, čo treba.</span><span lang="en">An app that answers one question every month: how much will be left once everything is paid.</span></p>
+<div class="text" lang="sk">
+<p>Potreboval som jednoduchú vec: stály zoznam platieb, v ktorom si odškrtnem, čo je zaplatené, a hneď vidím, koľko ma ešte čaká. Z toho postupne vznikla appka, ktorú mám v telefóne aj v počítači. Na snímkach sú vymyslené údaje.</p>
+<h2>Prehľad mesiaca</h2>
+<p>Appka sa vždy otvorí na aktuálnom mesiaci. Navrchu je suma, ktorá ostáva voľná, vedľa nej príjmy, výdavky a sporenie. Upozornenie sa ukáže, iba keď treba niečo urobiť: platba je splatná do troch dní, je po termíne alebo niečo prekročilo limit.</p>
+<figure><img src="overview.webp" alt="Prehľad mesiaca: voľných 439 €, príjmy, výdavky, sporenie, platby a kreditná karta" width="1700" height="1239"><figcaption>Prehľad decembra. Oranžová sú výdavky, modrá sporenie, zelená voľné peniaze.</figcaption></figure>
+<h2>Platby a zostatok</h2>
+<p>Pravidelné platby sa do nového mesiaca skopírujú samy. Zadám, koľko mám práve na účte, a appka odráta všetko, čo ešte nie je zaplatené. Ak by peniaze nestačili, výsledok je červený. Pri zaplatenej položke sa dá zapísať skutočná suma, takže je vidieť rozdiel oproti plánu.</p>
+<h2>Kreditka ako obálka</h2>
+<p>Kreditka má mesačný limit a zapisujem do nej jednotlivé nákupy. Appka z toho vypočíta, koľko môžem minúť na deň do konca mesiaca a či som pod rovnomerným míňaním alebo nad ním.</p>
+<div class="pics"><figure class=tall><img src="payments.webp" alt="Platby v telefóne: na účte 1 184,30 €, po zaplatení ostane 398,30 €" width="780" height="1600" loading=lazy><figcaption>Platby: čo ešte treba zaplatiť a koľko potom ostane.</figcaption></figure><figure class=tall><img src="card.webp" alt="Kreditná karta v telefóne: ostáva 108,30 € z 300 €" width="780" height="1600" loading=lazy><figcaption>Kreditka: ostáva 22 € na deň.</figcaption></figure></div>
+<h2>Ciele a celý rok</h2>
+<p>Sporenie sa pripočítava k cieľom a appka odhadne, kedy ich pri rovnakom tempe dosiahnem. Záložka Rok ukáže mesiace vedľa seba.</p>
+<figure><img src="year.webp" alt="Graf príjmov, výdavkov a sporenia od augusta do decembra" width="1700" height="1239" loading=lazy><figcaption>Vývoj po mesiacoch a súčty za rok.</figcaption></figure>
+<h2>Ako je to spravené</h2>
+<ul><li>Server je malý program v Node.js bez ďalších knižníc a celá appka je jeden HTML súbor. Beží v Dockeri na mojom serveri.</li><li>Údaje sú v jednom súbore JSON. Pri každej zmene ostáva uložená aj predošlá verzia, takže sa dá vrátiť späť.</li><li>Prihlásenie je cez passkey, teda tvárou alebo odtlačkom prsta.</li><li>Appka sa dá pridať na plochu telefónu a funguje aj bez internetu.</li><li>Zmeny z dvoch zariadení sa navzájom potichu neprepíšu. Každé uloženie nesie číslo verzie, a ak medzitým uložilo údaje iné zariadenie, server zmenu odmietne a appka načíta novšie.</li></ul>
+<h2>Čo som vynechal</h2>
+<p>Automatické prepojenie s bankou. Bankové rozhrania sú určené hlavne pre licencované firmy, takže sumy zadávam ručne.</p>
+</div>
+<div class="text" lang="en">
+<p>I needed something simple: a fixed list of payments where I tick what is paid and see at once what is still ahead. It slowly grew into an app I have on my phone and on my computer. The app is in Slovak, and the data in the pictures is made up.</p>
+<h2>The month at a glance</h2>
+<p>The app always opens on the current month. At the top is the money that stays free, next to it income, spending and savings. A warning shows up only when something needs doing: a payment is due within three days, is late, or something went over its limit.</p>
+<figure><img src="overview.webp" alt="Overview of the month: 439 € free, income, spending, savings, payments and the credit card" width="1700" height="1239"><figcaption>December at a glance. Orange is spending, blue is savings, green is free money.</figcaption></figure>
+<h2>Payments and balance</h2>
+<p>Regular payments are copied into each new month. I enter how much is on the account right now, and the app takes away everything that is not paid yet. If the money would not be enough, the result is red. A paid item can hold the real amount, so the difference from the plan is visible.</p>
+<h2>The credit card as an envelope</h2>
+<p>The credit card has a monthly limit and I write each purchase into it. The app works out how much I can spend per day until the end of the month, and whether I am below or above even spending.</p>
+<div class="pics"><figure class=tall><img src="payments.webp" alt="Payments on a phone: 1,184.30 € on the account, 398.30 € left after paying" width="780" height="1600" loading=lazy><figcaption>Payments: what is still to pay and what will be left.</figcaption></figure><figure class=tall><img src="card.webp" alt="Credit card on a phone: 108.30 € left of 300 €" width="780" height="1600" loading=lazy><figcaption>Credit card: 22 € a day left.</figcaption></figure></div>
+<h2>Goals and the whole year</h2>
+<p>Savings are added to goals, and the app estimates when I will reach them at the same pace. The year tab shows the months side by side.</p>
+<figure><img src="year.webp" alt="Chart of income, spending and savings from August to December" width="1700" height="1239" loading=lazy><figcaption>Month by month, with totals for the year.</figcaption></figure>
+<h2>How it is built</h2>
+<ul><li>The server is a small Node.js program with no extra libraries, and the whole app is one HTML file. It runs in Docker on my own server.</li><li>The data is one JSON file. Every change also keeps the previous version, so I can go back.</li><li>Login uses a passkey, which means a face or a fingerprint.</li><li>The app can be added to the home screen of a phone and works without internet too.</li><li>Changes from two devices never overwrite each other silently. Every save carries a version number, and if another device saved in the meantime, the server refuses the change and the app loads the newer data.</li></ul>
+<h2>What I left out</h2>
+<p>An automatic link to the bank. Bank interfaces are meant mostly for licensed companies, so I enter the amounts by hand.</p>
+</div>
+</article>
+<p class="next"><a href="/blog/"><span lang="sk">Všetky články</span><span lang="en">All posts</span></a></p>
+</main>
+<script>
+(function(){
+  var d=document.documentElement,L=document.getElementById('lang'),T=document.title.split(' | ');
+  function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function lang(l){d.lang=l;document.title=T[l==='sk'?0:1]+' – Michal Hamrák';L.textContent=l==='sk'?'EN':'SK';L.setAttribute('aria-label',l==='sk'?'Switch to English':'Prepnúť do slovenčiny')}
+  var s;try{s=localStorage.getItem('lang')}catch(e){}
+  lang(s==='sk'||s==='en'?s:/^(sk|cs)/i.test(navigator.language||'sk')?'sk':'en');
+  L.onclick=function(){lang(d.lang==='sk'?'en':'sk');save('lang',d.lang)};
+  document.getElementById('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('theme',d.dataset.theme)};
+})();
+</script>
+</body>
+</html>

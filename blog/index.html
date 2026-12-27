@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Blog</title>
+<meta name="description" content="Články o veciach, ktoré si staviam a prevádzkujem.">
+<link rel="canonical" href="https://me.mhamrak.top/blog/">
+<meta property="og:title" content="Blog">
+<meta property="og:description" content="Články o veciach, ktoré si staviam a prevádzkujem.">
+<meta property="og:url" content="https://me.mhamrak.top/blog/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://me.mhamrak.top/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141617">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Michal Hamrák – blog" href="/blog/feed.xml">
+<script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch(e){}</script>
+<style>
+:root{--bg:#141617;--text:#f2f3f3;--soft:#a9aeb1;--line:#2d3133;--sun:#ffc928;--accent:#ffc928;color-scheme:dark}
+:root[data-theme=light]{--bg:#fbfbfa;--text:#17191a;--soft:#555b5f;--line:#dcdfe0;--accent:#7d5800;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[lang=sk] [lang=en],html[lang=en] [lang=sk]{display:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--soft)}a:hover{text-decoration-color:var(--sun)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+h1,h2,p,figure{margin:0}
+.wrap{max-width:68rem;margin:0 auto;padding-inline:clamp(1.25rem,4vw,2rem)}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+.bar nav{display:flex;gap:1.4rem}
+.bar nav a{padding:.6rem 0;font-size:.9688rem;color:var(--soft);text-decoration:none}.bar nav a:hover{color:var(--text)}
+.tools{display:flex;gap:.5rem}
+button{font:600 .875rem/1 inherit;font-family:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:.5rem;width:2.75rem;height:2.75rem;padding:0;cursor:pointer;display:grid;place-items:center}
+button:hover{border-color:var(--sun)}button svg{width:1rem;height:1rem}
+main{padding-block:clamp(2.5rem,7vw,4.5rem) 4rem}
+h1{max-width:20ch;font-size:clamp(2.25rem,6vw,3.75rem);line-height:1.05;letter-spacing:-.035em;font-weight:750}
+.date{color:var(--soft)}
+h1+.date{margin-top:1.25rem}
+.sum{margin-top:1.25rem;max-width:46ch;font-size:1.25rem;line-height:1.5}
+.tech{margin-top:.4rem;color:var(--accent);font-size:.9375rem;font-weight:550}
+.text{margin-top:2.5rem}
+.text>*+*{margin-top:1.15rem}
+.text p,.text ul,.text pre{max-width:66ch}
+.text h2{margin-top:3rem;font-size:1.625rem;line-height:1.2;letter-spacing:-.025em;font-weight:700}
+.text ul{padding-left:1.2rem}.text li+li{margin-top:.5rem}.text li::marker{color:var(--accent)}
+.text figure,.text .pics{margin-block:2rem}
+.text .pics figure{margin:0}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.5rem;max-width:44rem}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.75rem}
+.tall{max-width:24rem}
+figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft)}
+code,pre{font:500 .9em/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{overflow:auto;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:.5rem}
+.posts{list-style:none;margin:2.5rem 0 0;padding:0}
+.posts li{display:grid;grid-template-columns:18rem 1fr;gap:1rem 2.5rem;padding-block:2rem;border-top:1px solid var(--line)}
+.posts img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem}
+.posts h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em}.posts h2 a{text-decoration:none}.posts h2 a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
+.posts p+p{margin-top:.5rem}
+.next{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.75rem 2rem}
+@media (max-width:46rem){.posts li{grid-template-columns:1fr}}
+@media print{header,.next{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <nav aria-label="Menu"><a href="/"><span lang="sk">O mne</span><span lang="en">About me</span></a><a href="/blog/">Blog</a></nav>
+  <div class="tools"><button type="button" id="lang" aria-label="Switch to English">EN</button><button type="button" id="theme" aria-label="Svetlý alebo tmavý režim / Light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<h1>Blog</h1>
+<p class="sum"><span lang="sk">O veciach, ktoré si staviam a prevádzkujem, a ako fungujú.</span><span lang="en">About the things I build and run, and how they work.</span></p>
+<ul class="posts">
+<li><a href="/blog/budget-app/" tabindex="-1" aria-hidden="true"><img src="/blog/budget-app/overview.webp" alt="" width="1700" height="1239"></a><div><h2><a href="/blog/budget-app/"><span lang="sk">Ako funguje môj rozpočet</span><span lang="en">How my budget app works</span></a></h2><p class="date"><span lang="sk">27. decembra 2026</span><span lang="en">27 December 2026</span></p><p><span lang="sk">Appka, ktorá mi každý mesiac odpovie na jednu otázku: koľko mi ostane, keď zaplatím všetko, čo treba.</span><span lang="en">An app that answers one question every month: how much will be left once everything is paid.</span></p><p class="tech">Node.js, JavaScript, Docker, PWA, passkey</p></div></li>
+</ul>
+</main>
+<script>
+(function(){
+  var d=document.documentElement,L=document.getElementById('lang'),T=document.title.split(' | ');
+  function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function lang(l){d.lang=l;document.title=T[l==='sk'?0:1]+' – Michal Hamrák';L.textContent=l==='sk'?'EN':'SK';L.setAttribute('aria-label',l==='sk'?'Switch to English':'Prepnúť do slovenčiny')}
+  var s;try{s=localStorage.getItem('lang')}catch(e){}
+  lang(s==='sk'||s==='en'?s:/^(sk|cs)/i.test(navigator.language||'sk')?'sk':'en');
+  L.onclick=function(){lang(d.lang==='sk'?'en':'sk');save('lang',d.lang)};
+  document.getElementById('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('theme',d.dataset.theme)};
+})();
+</script>
+</body>
+</html>
