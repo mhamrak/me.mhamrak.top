@@ -16,4 +16,4 @@ Source of my personal website: **https://me.mhamrak.top**
 | `og.jpg` | preview picture for shared links |
 | `favicon.ico`, `apple-touch-icon.png` | icons |
 
-Photo and texts © Michal Hamrák.
+Photo and texts © Michal Hamrák. Company logos belong to their owners.
